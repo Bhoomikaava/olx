@@ -1,0 +1,67 @@
+package com.ba.service;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.stereotype.Service;
+
+import com.ba.dto.LoginDto;
+import com.ba.exception.LoginFailedException;
+import com.ba.repo.LoginRepo;
+import com.ba.security.JwtUtils;
+
+@Service
+public class LoginServiceImpl implements LoginService {
+	@Autowired
+	LoginRepo loginRepo;
+	@Autowired
+	ModelMapper modelMapper;
+	@Autowired
+	AuthenticationManager authenticationManager;
+	@Autowired
+	JwtUtils jwtUtils;
+	@Autowired
+	UserDetailsService userDetailsService;
+
+	@Override
+	public String authenticate(LoginDto loginDto) {
+		// TODO Auto-generated method stub
+		try {
+			String jwtToken = jwtUtils.generateToken(loginDto.getUsername());
+			authenticationManager.authenticate(
+					new UsernamePasswordAuthenticationToken(loginDto.getUsername(), loginDto.getPassword()));
+			return jwtToken;
+
+		} catch (AuthenticationException e) {
+			throw new LoginFailedException();
+		}
+	}
+
+	@Override
+	public Boolean logout(String authToken) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public LoginDto register(LoginDto loginDto) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public LoginDto userInformation(String authtoken) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public boolean validateToken(String authtoken) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+}

@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: OLX-EurekaServer
+server:
+  port: 8761

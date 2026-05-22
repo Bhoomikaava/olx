@@ -1,0 +1,40 @@
+package com.ba.service;
+
+import org.springframework.stereotype.Service;
+
+import com.ba.dto.LoginDto;
+
+@Service
+public class LoginServiceImpl implements LoginService {
+
+	@Override
+	public String authenticate(LoginDto loginDto) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Boolean logout(String authToken) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public LoginDto register(LoginDto loginDto) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public LoginDto userInformation(String authtoken) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public boolean validateToken(String authtoken) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+}

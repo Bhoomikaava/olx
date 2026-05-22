@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;com.zensar.service.StockService&apos; to &apos;StockServiceImpl&apos;&#x0D;&#x0A;- Original project: &apos;StockApp&apos;&#x0D;&#x0A;- Original element: &apos;com.zensar.service.StockService&apos;&#x0D;&#x0A;- Renamed element: &apos;com.zensar.service.StockServiceImpl&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;StockService&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.zensar.service{StockService.java[StockService" matchStrategy="1" name="StockServiceImpl" qualified="false" references="true" similarDeclarations="false" stamp="1776227656707" textual="false" version="1.0"/>
+</session>

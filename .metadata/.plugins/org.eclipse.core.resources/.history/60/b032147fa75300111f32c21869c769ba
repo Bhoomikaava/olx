@@ -1,0 +1,5 @@
+package com.ba.entity;
+
+public class UserDocument {
+
+}

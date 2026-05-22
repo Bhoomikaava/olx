@@ -1,0 +1,13 @@
+package com.ba.service;
+
+public interface LoginService {
+	 public String authenticate(UserDto userDto);
+	    
+	    public Boolean logout(String authToken);
+	    
+	    public UserDto register(UserDto userDto);
+	    
+	    public UserDto userInformation(String authtoken);
+	    
+	    public boolean validateToken(String authtoken);
+}

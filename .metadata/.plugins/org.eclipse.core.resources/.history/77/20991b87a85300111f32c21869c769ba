@@ -1,0 +1,11 @@
+package com.ba.repo;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.ba.entity.LoginEntity;
+
+public interface LoginRepo extends JpaRepository<LoginEntity,Integer>{
+	List<LoginEntity> findByUsername(String username);
+}

@@ -1,0 +1,46 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: OLX-Login
+
+  config:
+    import:
+      - configserver:http://localhost:8888
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/olxusersdb?createDatabaseIfNotExist=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: Bhoomi@25
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties: 
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  mongodb:
+    uri: mongodb://localhost:27017/olx-users
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+        - "*"
+        exclude:
+        - "info"
+      base-path: /olx-login
+springdoc:
+  show-actuator: false	
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    instance-id: ${spring.application.name}
+    hostname: localhost
+ 

@@ -1,0 +1,5 @@
+package com.ba.security;
+
+public class UserDeatilsServiceImpl {
+
+}

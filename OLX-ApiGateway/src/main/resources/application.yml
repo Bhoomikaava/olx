@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: OLX-ApiGateway
+
+server:
+  port: 9999
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+          - id: OLX-Login
+            uri: lb://OLX-Login
+            predicates: Path=/olx/login/** 
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    instance-id: ${spring.application.name}
+    hostname: localhost			 

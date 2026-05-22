@@ -1,0 +1,5 @@
+package com.ba.repo;
+
+public interface BlackListedTokensRepo {
+
+}

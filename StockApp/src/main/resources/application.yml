@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: StockApp
+  datasource:
+    url: jdbc:mysql://localhost:3307/stockdb?createDatabaseIfNotExist=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: Bhoomi@25
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties: 
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect

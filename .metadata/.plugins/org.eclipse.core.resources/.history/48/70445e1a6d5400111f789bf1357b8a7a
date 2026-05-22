@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: OLX-Config
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/Bhoomikaava/Olx_Config
+          username:Bhoomikaava
+					clone-on-start:true
+          default-label: main

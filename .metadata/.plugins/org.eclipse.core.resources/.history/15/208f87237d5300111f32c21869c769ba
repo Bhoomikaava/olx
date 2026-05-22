@@ -1,0 +1,5 @@
+package com.ba.feign;
+
+public interface FeignMasterdataInterface {
+
+}

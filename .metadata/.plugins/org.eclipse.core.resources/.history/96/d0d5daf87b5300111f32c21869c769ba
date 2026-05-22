@@ -1,0 +1,8 @@
+package com.ba.feign;
+
+import org.springframework.cloud.openfeign.FeignClient;
+
+@FeignClient("OLX-Login")
+public interface FeignLoginInterface {
+
+}

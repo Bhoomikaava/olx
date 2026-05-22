@@ -1,0 +1,23 @@
+package com.ba.feign;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
+
+@FeignClient("OLX-Login")
+public interface FeignLoginInterface {
+@CircuitBreaker(name="AUTH_TOKEN_VALIDATION",fallbackMethod="fallbackLogicService")
+    
+    
+    //feign client code
+    @GetMapping(value="/olx/login/user/token/validate")
+    public ResponseEntity<Boolean> validatesToken(@RequestHeader("Authorization")String auth);
+    
+    default public ResponseEntity<Boolean> fallbackLogicService(String auth,Exception e){
+        System.out.println("fallbackLogicService() called");
+        return new ResponseEntity<Boolean>(false,HttpStatus.BAD_REQUEST);
+    }
+
+}
